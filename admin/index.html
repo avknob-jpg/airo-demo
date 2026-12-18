@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кабинет клиники — Айро</title>
+<meta name="description" content="Демо-кабинет администратора клиники «Айро»: заявки, подтверждение, перенос и расписание.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#081d30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Кабинет клиники">
+<link rel="manifest" id="manifest-link" href="../presets/airo/manifest-admin.webmanifest">
+<link rel="apple-touch-icon" id="apple-icon" href="../presets/airo/icons/apple-touch-icon.png">
+<link rel="icon" id="favicon" href="../presets/airo/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/piazzolla-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/admin.css?v=2">
+</head>
+<body>
+
+<!-- ─── вход по коду ─── -->
+<div class="gate" id="gate">
+  <div class="gate__card">
+    <div class="gate__brand">
+      <span class="mark" aria-hidden="true">А</span>
+      <span class="gate__clinic">Айро<small>онлайн-запись</small></span>
+    </div>
+    <h1>Кабинет клиники</h1>
+    <p class="gate__lead">Заявки на приём и подтверждение времени — всё в одном месте. Перенос клиент подтверждает сам.</p>
+
+    <form id="gate-form" novalidate>
+      <label class="gate__field" for="gate-code">
+        <span>Код доступа</span>
+        <input id="gate-code" name="code" inputmode="numeric" autocomplete="one-time-code"
+               placeholder="Введите код" maxlength="12" spellcheck="false" autofocus>
+      </label>
+      <button class="btn btn--primary btn--wide" type="submit" id="gate-go">Войти</button>
+      <p class="gate__err" id="gate-err" role="alert" hidden></p>
+    </form>
+
+    <p class="gate__note">Код выдаётся администратору лично и не публикуется. Забыли — напишите разработчику: восстановим.</p>
+    <p class="gate__demo">Демо-доступ: код <b>2026</b></p>
+  </div>
+</div>
+
+<!-- ─── кабинет ─── -->
+<div class="app" id="app" hidden>
+
+  <header class="bar">
+    <div class="bar__brand">
+      <span class="mark mark--sm" aria-hidden="true">А</span>
+      <span class="bar__name">Кабинет клиники<small>Айро · Столетова, 21 к1</small></span>
+    </div>
+    <div class="bar__right">
+      <span class="bar__date" id="bar-date"></span>
+      <button class="bar__icon" id="btn-logout" type="button" title="Выйти" aria-label="Выйти">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path>
+          <path d="M10 8l-4 4 4 4M6 12h9"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tabs__b is-on" type="button" data-tab="requests" aria-pressed="true">
+      Заявки <span class="badge" id="badge-new" hidden></span>
+    </button>
+    <button class="tabs__b" type="button" data-tab="schedule" aria-pressed="false">Расписание</button>
+    <button class="tabs__b" type="button" data-tab="help" aria-pressed="false">Вход и доступ</button>
+  </nav>
+
+  <main class="views">
+
+    <section class="view" id="view-requests" data-view="requests">
+      <div class="stats" id="stats"></div>
+
+      <div class="tools">
+        <div class="chips" id="chips" role="group" aria-label="Фильтр заявок"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path>
+          </svg>
+          <input id="search" type="search" placeholder="Телефон, имя, номер" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="list" id="list" aria-live="polite"></div>
+      <p class="foot">Демо: заявки хранятся в этом браузере и общие с приложением клиента, если оба открыты с одного адреса. В рабочей версии они приходят с сервера.</p>
+    </section>
+
+    <section class="view" id="view-schedule" data-view="schedule" hidden>
+      <div class="days" id="days" role="group" aria-label="День"></div>
+      <div class="grid" id="grid"></div>
+      <p class="foot">Свободные окна и занятость — по специалистам. Занятое окно держит подтверждённая заявка.</p>
+    </section>
+
+    <section class="view" id="view-help" data-view="help" hidden>
+      <article class="help">
+        <h2>Кому выдаётся доступ</h2>
+        <p>Кабинет — только для администратора клиники. Код выдаётся лично после договорённости, один на сотрудника; при смене администратора код меняется.</p>
+
+        <h2>Откуда берутся заявки</h2>
+        <p id="help-sources">Клиент открывает приложение по ссылке (2ГИС, QR на стойке, мессенджер) и записывается с телефона. Заявка приходит сюда: услуга, специалист, время, данные клиента и комментарий.</p>
+
+        <h2>Что делает администратор</h2>
+        <ol>
+          <li>Подтверждает время — клиент видит статус в «Моих записях».</li>
+          <li>Если время нужно изменить — предлагает другое окно: клиент подтверждает его в приложении, и только тогда время меняется.</li>
+          <li>Отклоняет, если приём невозможен, и предлагает альтернативу.</li>
+          <li>Отмечает «Приём прошёл» — карточка уходит в историю.</li>
+        </ol>
+
+        <h2>Что в демо, а что нет</h2>
+        <p>Заявки и расписание — условные, хранятся в браузере: так кабинет можно открыть и показать без сервера. Если приложение клиента и кабинет открыты с одного адреса, они видят общую демо-базу: заявка появляется здесь, а подтверждение переноса — в приложении. Уведомления на телефон в демо не уходят. В рабочей версии это делает сервер.</p>
+
+        <button class="btn btn--ghost" id="help-logout" type="button">Выйти из кабинета</button>
+      </article>
+    </section>
+
+  </main>
+</div>
+
+<!-- ─── предложить другое время ─── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__bg" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet__head">
+      <h2 id="sheet-title">Предложить другое время</h2>
+      <button class="sheet__x" type="button" data-sheet-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <div class="sheet__body" id="sheet-body"></div>
+    <div class="sheet__foot">
+      <button class="btn btn--primary btn--wide" id="sheet-save" type="button" disabled>Предложить</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="../shared/clinic.js"></script>
+<script src="../shared/presets/airo.js"></script>
+<script src="assets/admin.js?v=2"></script>
+</body>
+</html>

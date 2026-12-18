@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запись на приём — Айро</title>
+<meta name="description" content="Онлайн-запись в ветеринарную клинику «Айро», Новосибирск, Столетова, 21 к1: услуги, цены, свободные окна и подтверждение времени.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-startup-image" href="../presets/airo/icons/icon-512.png">
+<meta name="theme-color" content="#081d30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Айро">
+<link rel="manifest" id="manifest-link" href="../presets/airo/manifest.webmanifest">
+<link rel="apple-touch-icon" id="apple-icon" href="../presets/airo/icons/apple-touch-icon.png">
+<link rel="icon" id="favicon" href="../presets/airo/icons/favicon.svg" type="image/svg+xml">
+<script>try { if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('is-embed'); } catch (error) { /* без URLSearchParams остаётся обычная страница */ }</script>
+<link rel="preload" href="assets/fonts/piazzolla-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#" id="brand-home">
+      <span class="brand__mark" id="brand-mark" aria-hidden="true">А</span>
+      <span class="brand__name" id="brand-name">Айро<small id="brand-tagline">онлайн-запись</small></span>
+    </a>
+    <button class="topbar__install" id="install-top" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4"></path><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"></path></svg>
+      Установить
+    </button>
+  </header>
+
+  <main class="views" id="views">
+
+    <!-- ─── главная ─── -->
+    <section class="view" data-view="home" id="view-home">
+      <div class="hero" id="hero"></div>
+
+      <div class="block">
+        <h2 class="h2">Услуги</h2>
+        <p class="h2__sub" id="price-note"></p>
+        <div class="cats" id="cats"></div>
+      </div>
+
+      <div class="block">
+        <h2 class="h2">Как это работает</h2>
+        <ol class="how" id="how"></ol>
+      </div>
+
+      <p class="demo-note" id="mode-note">Демо-версия: заявки хранятся в браузере.</p>
+    </section>
+
+    <!-- ─── запись (мастер) ─── -->
+    <section class="view view--book" data-view="book" id="view-book" hidden></section>
+
+    <!-- ─── мои записи ─── -->
+    <section class="view" data-view="mine" id="view-mine" hidden>
+      <h1 class="page-title">Мои записи</h1>
+      <div id="mine-list"></div>
+      <button class="btn btn--ghost btn--wide" id="mine-new" type="button">Записаться ещё</button>
+      <p class="demo-note">Записи хранятся в этом браузере — вход не нужен. Ответ клиники появится здесь же.</p>
+    </section>
+
+    <!-- ─── клиника ─── -->
+    <section class="view" data-view="clinic" id="view-clinic" hidden>
+      <h1 class="page-title">Клиника</h1>
+
+      <div class="panel" id="clinic-panel"></div>
+      <div class="actions" id="clinic-actions"></div>
+
+      <div class="block">
+        <h2 class="h2">Приложение</h2>
+        <p class="muted">Иконка на экране «Домой» — запись в один тап, без браузера.</p>
+        <button class="btn btn--soft btn--wide" id="install-btn" type="button">Установить на телефон</button>
+        <p class="hint" id="install-state" hidden>Приложение уже установлено.</p>
+      </div>
+
+      <details class="about">
+        <summary>О приложении</summary>
+        <div id="about-text"></div>
+      </details>
+    </section>
+
+  </main>
+
+  <nav class="tabs" id="tabs" aria-label="Разделы приложения">
+    <button class="tab" data-tab="home" type="button" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v3M16 3v3"></path><rect x="4" y="5" width="16" height="16" rx="3"></rect><path d="M8 11h4m-4 4h8"></path></svg>
+      <span>Запись</span>
+    </button>
+    <button class="tab" data-tab="mine" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M17 4v6m3-3h-6"></path></svg>
+      <span>Мои записи</span>
+      <span class="tab__badge" id="mine-badge" hidden></span>
+    </button>
+    <button class="tab" data-tab="clinic" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14"></path><path d="M9 21v-6h6v6"></path><path d="M12 7v4m-2-2h4"></path></svg>
+      <span>Клиника</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- лист «установить» -->
+<div class="sheet" id="install-sheet" hidden>
+  <div class="sheet__backdrop" data-close-sheet></div>
+  <div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button class="sheet__close" type="button" data-close-sheet aria-label="Закрыть">×</button>
+    <div class="sheet__in" id="sheet-in"></div>
+  </div>
+</div>
+
+<script src="../shared/clinic.js"></script>
+<script src="../shared/presets/airo.js"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
